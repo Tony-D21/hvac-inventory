@@ -55,5 +55,9 @@ class Movimiento(db.Model):
     cantidad = Column(Float, nullable=False)
     fecha = Column(DateTime, default=datetime.now, nullable=False)
     observacion = Column(String(255), nullable=True)
+    n_serie = Column(String(100), nullable=True)
+    estatus = Column(String(50))
+    recibido_por = Column(String(50))
+    
 
     
