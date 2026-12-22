@@ -58,6 +58,6 @@ class Movimiento(db.Model):
     n_serie = Column(String(100), nullable=True)
     estatus = Column(String(50))
     recibido_por = Column(String(50))
-    
+        
 
     

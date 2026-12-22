@@ -27,10 +27,7 @@ def nuevo():
             flash("Especifica el material a ingresar")
             return render_template("nuevo_material.html")
         
-        unidad = request.form.get('unidad')
-        if not unidad:
-            flash("Es necesario seleccionar Unidad de medida")
-            return render_template("nuevo_material.html")
+        
         
         descripcion = request.form['descripcion']
 
