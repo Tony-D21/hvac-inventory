@@ -60,14 +60,14 @@ def nuevo():
 @main.route("/entrada", methods= ["GET","POST"])
 def nueva_entrada():
         if request.method == "POST":
-                    material_id = request.form.get("material_id")
+                    material_id = request.form.get("material_id")   
                     almacen_id = request.form.get("almacen_id")
                     cantidad = request.form.get("cantidad")
                     unidad = request.form.get("unidad")
                     n_serie = request.form.get("n_serie")
                     estatus = request.form.get("estatus")
                     recepcion = request.form.get("recepcion")
-        
+
         
                     print(material_id)
                     print(almacen_id)
@@ -87,4 +87,29 @@ def nueva_entrada():
                                almacenes=almacenes
                                )
 
+@main.route("/salidas", methods= ["GET","POST"])
+def nueva_salida():
+        if request.method == "POST":
+                material_id = request.form.get("material_id")
+                almacen_id = request.form.get("almacen_id")
+                cantidad = request.form.get("cantidad")
+                n_serie = request.form.get("n_serie")
+                destino = request.form.get("destino")
+                registrado_por = request.form.get("registrado_por")
+                observacion = request.form.get("observacion")
+
+                print(material_id)
+                print(almacen_id)
+                print(cantidad)
+                print(n_serie)
+                print(destino)
+                print(registrado_por)
+                print(observacion)
+
+        materiales = Material.query.all()       
+        almacenes = Almacen.query.all()
+        return render_template("nueva_salida.html", 
+                               materiales=materiales,
+                               almacenes=almacenes)
+    
         
